@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, Users, X } from './Icons';
 
@@ -26,10 +27,23 @@ export default function BookingBar() {
 
   useEffect(() => {
     if (!open) return undefined;
-    const previousOverflow = document.body.style.overflow;
+
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
+
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
     };
   }, [open]);
 
@@ -57,76 +71,115 @@ export default function BookingBar() {
     navigate(`/contact?${params.toString()}`);
   }
 
+  const dateFields = (
+    <>
+      <label className="booking-field">
+        <CalendarDays size={16} strokeWidth={1.35} />
+        <span>
+          <small>Arrival</small>
+          <input
+            type="date"
+            min={today}
+            value={arrival}
+            onChange={handleArrivalChange}
+            required
+            aria-label="Arrival date"
+          />
+        </span>
+      </label>
+
+      <label className="booking-field">
+        <CalendarDays size={16} strokeWidth={1.35} />
+        <span>
+          <small>Departure</small>
+          <input
+            type="date"
+            min={minimumDeparture}
+            value={departure}
+            onChange={(event) => {
+              setDeparture(event.target.value);
+              setMessage('');
+            }}
+            required
+            aria-label="Departure date"
+          />
+        </span>
+      </label>
+
+      <label className="booking-field">
+        <Users size={16} strokeWidth={1.35} />
+        <span>
+          <small>Guests</small>
+          <select value={guests} onChange={(event) => setGuests(event.target.value)} aria-label="Number of guests">
+            <option value="1">1 guest</option>
+            <option value="2">2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5+">5+ guests</option>
+          </select>
+        </span>
+      </label>
+    </>
+  );
+
+  const mobileModal = typeof document !== 'undefined'
+    ? createPortal(
+        <div className={`booking-modal ${open ? 'booking-modal--open' : ''}`} aria-hidden={!open}>
+          <form
+            id="ayora-mobile-booking"
+            className="booking-modal__panel"
+            onSubmit={handleSubmit}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Private reservations"
+          >
+            <div className="booking-modal__panel-top">
+              <div>
+                <span>Private reservations</span>
+                <strong>Shape your stay</strong>
+              </div>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close availability panel">
+                <X size={25} strokeWidth={1.15} />
+              </button>
+            </div>
+
+            <div className="booking-modal__intro">
+              <p>Tell us when you would like to arrive. We will shape the rest around you.</p>
+            </div>
+
+            <div className="booking-modal__fields">
+              {dateFields}
+            </div>
+
+            {message && <p className="booking-bar__message" role="alert">{message}</p>}
+
+            <button className="booking-bar__submit booking-modal__submit" type="submit">
+              Request availability <ArrowUpRight size={16} strokeWidth={1.4} />
+            </button>
+
+            <p className="booking-modal__note">Every request is reviewed personally by AYORA reservations.</p>
+          </form>
+        </div>,
+        document.body,
+      )
+    : null;
+
   return (
     <>
-      <form className={`booking-bar ${open ? 'booking-bar--open' : ''}`} onSubmit={handleSubmit} aria-label="Check AYORA availability">
+      <form className="booking-bar" onSubmit={handleSubmit} aria-label="Check AYORA availability">
         <button
           className="booking-bar__mobile-trigger"
           type="button"
           onClick={() => setOpen(true)}
           aria-expanded={open}
+          aria-controls="ayora-mobile-booking"
         >
           <span>Check availability</span>
           <ArrowUpRight size={16} strokeWidth={1.4} />
         </button>
 
         <div className="booking-bar__panel">
-          <div className="booking-bar__panel-top">
-            <div>
-              <span>Private reservations</span>
-              <strong>Shape your stay</strong>
-            </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close availability panel">
-              <X size={22} strokeWidth={1.2} />
-            </button>
-          </div>
-
-          <label className="booking-field">
-            <CalendarDays size={16} strokeWidth={1.35} />
-            <span>
-              <small>Arrival</small>
-              <input
-                type="date"
-                min={today}
-                value={arrival}
-                onChange={handleArrivalChange}
-                required
-                aria-label="Arrival date"
-              />
-            </span>
-          </label>
-
-          <label className="booking-field">
-            <CalendarDays size={16} strokeWidth={1.35} />
-            <span>
-              <small>Departure</small>
-              <input
-                type="date"
-                min={minimumDeparture}
-                value={departure}
-                onChange={(event) => {
-                  setDeparture(event.target.value);
-                  setMessage('');
-                }}
-                required
-                aria-label="Departure date"
-              />
-            </span>
-          </label>
-
-          <label className="booking-field">
-            <Users size={16} strokeWidth={1.35} />
-            <span>
-              <small>Guests</small>
-              <select value={guests} onChange={(event) => setGuests(event.target.value)} aria-label="Number of guests">
-                <option value="1">1 guest</option>
-                <option value="2">2 guests</option>
-                <option value="3">3 guests</option>
-                <option value="4">4 guests</option>
-                <option value="5+">5+ guests</option>
-              </select>
-            </span>
-          </label>
+          {dateFields}
 
           <button className="booking-bar__submit" type="submit">
             Request availability <ArrowUpRight size={16} strokeWidth={1.4} />
@@ -136,13 +189,7 @@ export default function BookingBar() {
         </div>
       </form>
 
-      <button
-        className={`booking-bar__backdrop ${open ? 'booking-bar__backdrop--visible' : ''}`}
-        type="button"
-        onClick={() => setOpen(false)}
-        aria-label="Close availability panel"
-        tabIndex={open ? 0 : -1}
-      />
+      {mobileModal}
     </>
   );
 }
