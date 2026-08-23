@@ -27,18 +27,35 @@ AYORA was created as a portfolio-quality hospitality experience for the ARK II p
 
 ## 🖥️ Screenshots
 
-Screenshots are maintained in `docs/screenshots/` to document the finished experience.
+The following captures document the finished responsive experience.
 
-Recommended showcase captures:
+### Hero
 
-- Desktop homepage / hero
-- Mobile homepage
-- Mobile navigation
-- Availability / booking interface
-- Reservation page
-- Resort experience sections
-- About / story section
-- Footer
+![AYORA Hero](docs/screenshots/hero.png)
+
+### Mobile Hero
+
+![AYORA Mobile Hero](docs/screenshots/mbhero.png)
+
+### Mobile Navigation
+
+![AYORA Mobile Navigation](docs/screenshots/mbnav.png)
+
+### Reservations
+
+![AYORA Reservations](docs/screenshots/reservations.png)
+
+### Experiences
+
+![AYORA Experiences](docs/screenshots/experience.png)
+
+### About
+
+![AYORA About](docs/screenshots/about.png)
+
+### Footer
+
+![AYORA Footer](docs/screenshots/footer.png)
 
 ## 🛠️ Technology Stack
 
