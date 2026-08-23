@@ -1,54 +1,136 @@
-# AYORA Ocean Retreats — Living Island v4.2
+# AYORA Ocean Retreats
 
-A premium React + Vite hospitality concept created for the ARK II portfolio.
+A premium luxury-resort website concept built with React and Vite, designed around quiet-luxury hospitality, cinematic storytelling, immersive imagery and an interactive reservation experience.
 
-## Run
+AYORA was created as a portfolio-quality hospitality experience for the ARK II portfolio. The project combines editorial art direction with a realistic booking journey, responsive layouts and subtle environmental motion.
 
-```powershell
+## ✨ Highlights
+
+- Premium luxury-resort visual direction
+- Cinematic hospitality-focused homepage
+- Interactive availability and reservation flow
+- Arrival, departure and guest selection
+- Reservation details transferred between pages
+- Prefilled reservation form
+- Date validation and form feedback
+- Premium mobile availability drawer
+- Responsive desktop and mobile navigation
+- Quiet environmental wildlife motion layer
+- Swallows and butterflies with varied motion paths
+- Island Motion pause/resume control
+- Motion preference persistence
+- Reduced-motion support
+- Mobile performance-aware motion
+- Custom AYORA monogram favicons
+- Responsive footer and legal navigation
+- Portfolio-ready responsive UI
+
+## 🖥️ Screenshots
+
+Screenshots are maintained in `docs/screenshots/` to document the finished experience.
+
+Recommended showcase captures:
+
+- Desktop homepage / hero
+- Mobile homepage
+- Mobile navigation
+- Availability / booking interface
+- Reservation page
+- Resort experience sections
+- About / story section
+- Footer
+
+## 🛠️ Technology Stack
+
+| Category | Technology |
+| --- | --- |
+| Frontend | React 19 |
+| Build tool | Vite 8 |
+| Language | JavaScript / JSX |
+| Routing | React Router DOM 7 |
+| Deployment configuration | Cloudflare Wrangler |
+| Styling | CSS |
+
+## 🎨 Design Direction
+
+AYORA follows a quiet-luxury hospitality direction rather than a conventional resort template.
+
+The experience emphasizes:
+
+- Cinematic imagery
+- Editorial typography
+- Generous whitespace
+- Natural and coastal visual language
+- Refined micro-interactions
+- Restrained animation
+- Immersive storytelling
+- High-end reservation UX
+- Mobile-first responsive behaviour
+
+The wildlife motion system is intentionally subtle. It can be paused by the visitor, respects reduced-motion preferences and becomes lighter on mobile devices so the atmosphere does not interfere with usability.
+
+## 🧭 Experience Structure
+
+The application is organized as a multi-page hospitality experience with dedicated sections for the resort story, experiences and reservation journey.
+
+The reservation flow connects the homepage availability selection with the reservation form, including validation and confirmation feedback.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Install dependencies
+
+```bash
 npm install
+```
+
+### Start development server
+
+```bash
 npm run dev
 ```
 
-Or double-click `SETUP-AYORA.bat` for a clean first installation.
+### Create production build
 
-## v4 fixes
+```bash
+npm run build
+```
 
-- Homepage availability bar now contains real arrival, departure and guest controls.
-- Selected booking details are transferred to the Reservations page automatically.
-- The Reservations form is prefilled from the homepage selection.
-- Arrival/departure date validation is included.
-- Mobile availability opens in a premium bottom drawer.
-- Reservation form validation and success feedback are included.
-- The hidden mobile navigation no longer appears in desktop/full-page screenshots.
-- No `@vitejs/plugin-react` dependency.
-- No `lucide-react` dependency.
+### Preview production build
 
-## Important
+```bash
+npm run preview
+```
 
-This is a portfolio booking flow. The form completes and confirms in the browser, but email delivery requires Formspree, EmailJS, Supabase or the final resort booking engine before production launch.
+## ☁️ Deployment
 
-## Images
+The repository includes Cloudflare Wrangler configuration for serving the Vite production build as a single-page application.
 
-The concept uses remote Unsplash images, so an internet connection is required. Replace the remote images with original client photography before a real production launch.
+The production build is generated into `dist/` and is intentionally excluded from Git along with `node_modules/`.
 
+## 📝 Portfolio Note
 
-## AYORA v4.1
+AYORA is a **portfolio / concept project** demonstrating premium hospitality web design and frontend development.
 
-- Added AYORA monogram favicons for browser tabs, bookmarks, Android and iOS.
-- Increased footer logo, copy, links, labels and legal text on desktop and mobile.
-- Added the complete navigation list to the footer.
+The reservation interface is a frontend demonstration. A production resort would connect the form to a real booking engine, CRM, email service or backend before accepting live reservations.
 
+The concept currently uses remote image assets for visual presentation. Original client photography and properly licensed production assets should replace demonstration imagery for a real commercial launch.
 
-## AYORA v4.2 — Living Island motion
+## 👨‍💻 Development
 
-- Added a site-wide animated wildlife layer that remains mounted across every route.
-- A custom SVG swallow follows a different natural flight path on each appearance.
-- Two subtle butterflies drift across the site at separate, irregular intervals.
-- Wildlife never blocks clicks, links, forms or scrolling.
-- Motion automatically stops while the browser tab is hidden.
-- A small Island Motion control lets visitors pause or resume the effect.
-- The visitor's motion choice is remembered for future visits.
-- Mobile uses fewer creatures and lighter motion for performance.
-- Visitors with reduced-motion enabled receive a fully static experience.
+Designed and developed as part of the **ARK II** portfolio by **Linuka Bandara**.
 
-The animals are intentionally occasional rather than constantly visible, preserving AYORA's quiet-luxury atmosphere.
+The project demonstrates responsive frontend development, interaction design, reservation UX, motion design, visual storytelling and production-oriented React/Vite implementation.
+
+## 📌 Status
+
+Portfolio / concept project.
+
+## License
+
+Portfolio / personal project — not licensed for reuse.
